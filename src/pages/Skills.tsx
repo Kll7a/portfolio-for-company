@@ -73,24 +73,24 @@ export default function Skills() {
   const [openCertificate,setOpenCertificate]=useState<number|null>(null);
   const related: Record<string,number>={ae:2,blender:2,pr:0,ps:1,ai:1,figma:3};
   const tools=[
-    [afterEffects,blender,premiere,photoshop,illustrator,figma],
+    [figma,illustrator,photoshop,afterEffects,blender,premiere],
     [unreal,gwd,corel],
     [vscode,github,cursor,chatgpt,claude,gemini]
   ];
   const labels=ru?['Основные инструменты','Дополнительно','Разработка и ИИ']:['Core tools','Additional tools','Development & AI'];
   const experience=ru?[
-    ['Идея','Выясняю, для кого мы делаем рекламу и чем продукт полезен этим людям. Затем придумываю сюжет и выбираю, что показать в первую очередь.'],
-    ['Команда и съёмки','Составляю смету, ставлю задачи команде и участвую в съёмках. Вместе с командой подбираю актёров, костюмы и музыку.'],
-    ['Графика и 3D','Анимирую логотипы, показываю продукт в 3D и создаю сцены для мероприятий. Адаптирую ролики для ТВ и соцсетей, чтобы главное было видно даже на экране телефона.'],
-    ['«Дверь Нормана»','Если дверь нужно толкнуть, а за ручку хочется потянуть, значит, дизайн сбивает с толку. В рекламе я следую тому же принципу. Если смысл неясен с первого взгляда, я переделываю макет.']
+    ['Айдентика и гайдлайны','Создаю фирменный стиль с нуля и описываю правила его применения в гайдлайнах. Проверяю, как одна и та же идея работает в печати, в HTML-баннере и на большом LED-экране.'],
+    ['Бренд в движении','В After Effects анимирую логотипы и графику, в Blender собираю 3D-сцены. Для приложений делаю Lottie-анимации, для Telegram — стикеры и эмодзи.'],
+    ['От брифа до сдачи','Почти все задачи веду самостоятельно. Уточняю бриф, предлагаю визуальную концепцию и обсуждаю её с командой. После согласования готовлю макеты и анимации под каждый формат.'],
+    ['Автоматизация с ИИ','Генерирую видео и изображения, разрабатываю плагины, аддоны и скрипты, чтобы ускорить работу. Изучаю техническую сторону автоматизации и планирую настраивать пайплайны для всего процесса дизайна — от брифа до ресайзов.']
   ]:[
-    ['The idea','I find out who the ad is for and how the product helps them. Then I build the story and decide what the viewer should see first.'],
-    ['Team and shoot','I plan the budget, assign tasks and work on set. Together with the team, I choose the cast, wardrobe and music.'],
-    ['Graphics and 3D','I animate logos, model products and build 3D scenes for events. I adapt videos for TV and social media so the message stays clear even on a phone.'],
-    ['The Norman door','If a handle invites you to pull when you need to push, the door is poorly designed. I apply the same test to my work. If the message isn’t clear at a glance, I rework the design.']
+    ['Visual identity and guidelines','I design visual identities from scratch and document how to use them. I test how the same idea translates to print, an HTML banner and a large LED screen.'],
+    ['Brand in motion','I animate logos and graphics in After Effects and build 3D scenes in Blender. I also create Lottie animations for apps and stickers and emoji for Telegram.'],
+    ['From brief to delivery','I manage most projects independently. I clarify the brief, propose a visual concept and discuss it with the team. Once we agree on a direction, I deliver artwork and animation for each format.'],
+    ['Automation with AI','I generate videos and images and build plugins, add-ons and scripts to speed up my work. I’m learning more about automation and plan to build design pipelines from the initial brief to the final resizes.']
   ];
   return (<div>
-    <p className="bio">{ru?'Я Кирилл Иванников. Больше шести лет работаю в рекламе и дизайне. Мне важно, чтобы человек сразу понял, что ему предлагают, зачем ему это и какой бренд он видит.':'I’m Kirill Ivannikov. I’ve worked in advertising and design for over six years. I want people to see what’s on offer, why it matters to them and which brand is behind it.'}</p>
+    <p className="bio">{ru?'Больше шести лет работаю в рекламе и дизайне. Работал с несколькими брендами группы VEON (Beepul, Kinom, Riitm, Beeline). Мне интересно развиваться и в дизайне, и в технической части работы, совмещать современные технологии и креативность. Я за простой и понятный дизайн по принципу «двери Нормана».':'I’ve worked in advertising and design for over six years, including projects for several VEON brands (Beepul, Kinom, Riitm and Beeline). I enjoy exploring both the creative and technical sides of design. I take a cue from the Norman door and aim to make my designs simple and intuitive.'}</p>
     <div className="experience">{experience.map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
     {tools.map((row,i)=><div className="toolrow" key={i}><b>{labels[i]}</b><div>{row.map(skill=><span key={skill.id}><img loading="lazy" alt="" src={import.meta.env.BASE_URL+'icons/'+skill.file}/>{skill.id in related?<a href="#works" title={t.main.viewWorks} onClick={()=>window.dispatchEvent(new CustomEvent('work-filter',{detail:related[skill.id]}))}>{skill.name} ↗</a>:skill.name}</span>)}</div></div>)}
     <details><summary>{t.skills.education} · {t.skills.certificates}</summary>

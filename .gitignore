@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Original footage stays local
+/public/photo/uzum_video_profile.mp4

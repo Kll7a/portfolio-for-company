@@ -5,7 +5,7 @@ export type Lang = 'en' | 'ru';
 
 const en = {
   meta: {
-    title: 'Kirill Ivannikov - Art Director',
+    title: 'Kirill Ivannikov — Brand Designer | Portfolio for Uzum',
   },
   nav: {
     label: 'Main navigation',
@@ -16,9 +16,9 @@ const en = {
   },
   main: {
     eyebrow: 'Portfolio',
-    pitch: 'I find the story behind a product and lead the team from idea to launch. I also create graphics, animation and 3D scenes.',
+    pitch: 'I build visual identities and brand guidelines from scratch, animate in 2D and 3D, and adapt campaigns for print, HTML banners and LED screens. I’m exploring AI to speed up and automate my workflow.',
     contactMe: 'Contact me',
-    viewWorks: 'View works',
+    viewWorks: 'View work',
     location: 'Uzbekistan, Tashkent',
     videoLabel: 'Kirill',
   },
@@ -52,7 +52,7 @@ const en = {
         services: [
           'Concept and creative idea development',
           'Casting, wardrobe and music / sound approvals',
-          'Packshot and logo animation for the closing shots - done by me',
+          'Product and logo animation for the closing shot',
           'On-set involvement during the shoot',
           'Production budgeting and estimates',
         ],
@@ -114,7 +114,7 @@ const ruPlural = (n: number, one: string, few: string, many: string) =>
 
 const ru: Dict = {
   meta: {
-    title: 'Кирилл Иванников - Арт-директор',
+    title: 'Кирилл Иванников — бренд-дизайнер | Портфолио для Uzum',
   },
   nav: {
     label: 'Основная навигация',
@@ -125,7 +125,7 @@ const ru: Dict = {
   },
   main: {
     eyebrow: 'Портфолио',
-    pitch: 'Придумываю, как рассказать о продукте, и веду команду от идеи до запуска рекламы. Сам делаю графику, анимацию и 3D-сцены.',
+    pitch: 'Разрабатываю айдентику и гайдлайны с нуля. Анимирую в 2D и 3D, адаптирую графику для печати, HTML-баннеров и LED-экранов. Изучаю AI для ускорения и автоматизации процессов.',
     contactMe: 'Связаться',
     viewWorks: 'Смотреть работы',
     location: 'Узбекистан, Ташкент',
@@ -161,7 +161,7 @@ const ru: Dict = {
         services: [
           'Разработка концепции и креативной идеи',
           'Согласование актёров, костюмов и звуковой темы',
-          'Анимация пэкшота и логошота в финале роликов - делал сам',
+          'Анимация продукта и логотипа в финальном кадре',
           'Участие в съёмочном процессе',
           'Составление сметы',
         ],
@@ -172,7 +172,7 @@ const ru: Dict = {
         services: [
           'Анимация 2D и 3D',
           '3D-моделирование по брифу',
-          'Ресайзы под все площадки согласно диджитал-брифу и бюджету',
+          'Адаптация графики под форматы площадок',
           'Имиджевое продвижение - охват и узнаваемость без прямых продаж',
         ],
       },
@@ -217,16 +217,16 @@ const ru: Dict = {
 
 const dictionaries: Record<Lang, Dict> = { en, ru };
 
-const STORAGE_KEY = 'lang';
+const STORAGE_KEY = 'uzum-lang';
 
 const initialLang = (): Lang => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'en' || saved === 'ru') return saved;
   } catch {
-    // storage can be blocked (private mode): fall back to the browser language
+    // storage can be blocked (private mode): use the vacancy language
   }
-  return navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+  return 'ru';
 };
 
 const I18nContext = createContext<{ lang: Lang; setLang: (lang: Lang) => void; t: Dict } | null>(null);

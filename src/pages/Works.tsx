@@ -1,6 +1,5 @@
 import { ChevronLeft, ChevronRight, Link2, Play, X } from 'lucide-react';
 import {useState,useEffect,useRef} from 'react';
-import {useReducedMotion} from 'motion/react';
 import {useI18n} from '../i18n';
 import {track} from '../events';
 
@@ -64,22 +63,22 @@ const TELEGRAM_STICKERS = [
 const groups=[PRODUCTION_VIDEOS,DIGITAL_PR_VIDEOS,MOTION_VIDEOS,LOTTIE_VIDEOS];
 const names=['Production','Digital / PR','Motion / VFX','Lottie','Telegram'];
 const projects=groups.flatMap((group,category)=>group.map((video,index)=>({video,category,index})));
-const picks=[projects[3],projects[13],projects[0],projects[14]];
+const picks=[projects[13],projects[3],projects[14]];
+const featuredStickers=['02_laptop','08_cool','06_phone','11_fly'];
 const slug=(item:typeof projects[number])=>item===projects[3]?'status':ytId(item.video);
 const fromHash=()=>projects.find(p=>location.hash==='#/works/'+slug(p));
 function Sticker({name}:{name:string;key?:string}){
   const ref=useRef<HTMLVideoElement>(null);
-  const reduced=useReducedMotion();
   useEffect(()=>{
     const el=ref.current!;
     const observer=new IntersectionObserver(([entry])=>{
-      if(entry.isIntersecting&&!reduced) void el.play().catch(()=>{});
+      if(entry.isIntersecting) void el.play().catch(()=>{});
       else el.pause();
     });
     observer.observe(el);
     return ()=>observer.disconnect();
-  },[reduced]);
-  return <video ref={ref} src={import.meta.env.BASE_URL+'telegram_stickers/'+name+'.webm'} muted loop playsInline preload="metadata" controls={!!reduced} aria-label={name.split('_')[1]}/>
+  },[]);
+  return <video ref={ref} src={import.meta.env.BASE_URL+'telegram_stickers/'+name+'.webm'} muted loop playsInline preload="metadata" aria-label={name.split('_')[1]}/>
 }
 
 export default function Works(){
@@ -122,18 +121,18 @@ export default function Works(){
   const position=current?playlist.indexOf(current):0;
   const step=(dir:number)=>open(playlist[(position+dir+playlist.length)%playlist.length],true);
   const stats=[
-    ['6+',ru?'лет опыта':'years of experience'],
-    ['7+',ru?'рекламных роликов для ТВ':'TV commercials'],
-    ['500+',ru?'ресайзов разной сложности':'creative adaptations'],
-    ['10+',ru?'программ в работе':'software tools in use'],
-    ['3+',ru?'полноценных 3D-сцен для BTL':'complete 3D scenes for BTL']
+    ['6',ru?'лет опыта':'years of experience'],
+    ['100',ru?'моушн-проектов в 3D и 2D':'3D and 2D motion projects'],
+    ['7',ru?'рекламных роликов для ТВ':'TV commercials'],
+    ['500',ru?'адаптаций макетов':'creative adaptations'],
+    ['10',ru?'инструментов в работе':'software tools in use'],
   ];
   const filters=[ru?'Избранное':'Featured',ru?'Все':'All',...names];
   return <>
-    <div className="stats">{stats.map(([value,label])=><div key={value}><strong>{value}</strong>{label}</div>)}</div>
+    <div className="stats">{stats.map(([value,label])=><div key={value}><strong>{value}<span>+</span></strong>{label}</div>)}</div>
     <section className="blockSection" id="works">
       <div className="kicker">01 / {ru?'Портфолио':'Portfolio'}</div>
-      <h2>{ru?'Работы':'Work'}</h2>
+      <h2>{ru?'Проекты и анимация':'Projects & animation'}</h2>
       <div className="filters">{filters.map((label,i)=>{
         const value=i===0?-1:i===1?-2:i-2;
         return <button key={value} aria-pressed={value===filter} onClick={()=>{setFilter(value);track('filter',label)}}>{label}</button>
@@ -144,7 +143,14 @@ export default function Works(){
           <span><Play size={17} fill="currentColor"/></span>
         </div>
         <div className="caption"><h3>{names[p.category]}</h3></div>
-      </a>)}</div>
+      </a>)}
+        {filter===-1&&<figure>
+          <div className="cover featuredStickers">
+            {featuredStickers.map(name=><Sticker name={name} key={name}/>)}
+          </div>
+          <figcaption className="caption"><h3>{t.works.telegramStickers}</h3></figcaption>
+        </figure>}
+      </div>
       {(filter===4||filter===-2)&&<><h3 className="my-5">{t.works.telegramStickers}</h3><div className="stickers">{TELEGRAM_STICKERS.map(name=><Sticker name={name} key={name}/>)}</div></>}
       {filter===-1&&<button className="pill mx-auto mt-8" onClick={()=>{setFilter(-2);track('all');document.querySelector('.filters')?.scrollIntoView()}}>{ru?'Все работы':'All work'} · {t.works.videos(projects.length)}</button>}
     </section>
