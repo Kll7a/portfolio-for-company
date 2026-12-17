@@ -17,6 +17,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -24,11 +28,27 @@ jobs:
           node-version: 24
           cache: 'npm'
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build
-        run: npm run build
+      - name: Build base portfolio and company sites
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install
+          GITHUB_SHA=$(git rev-parse HEAD) npm run build
+          while read -r ref; do
+            slug=${ref#refs/remotes/origin/company/}
+            [[ "$slug" =~ ^[a-z0-9][a-z0-9-]*$ ]] || continue
+            site=$(mktemp -d)
+            git archive "$ref" | tar -x -C "$site"
+            revision=$(git rev-parse "$ref")
+            (
+              cd "$site"
+              npm install
+              GITHUB_SHA="$revision" npm run build -- --base "/${GITHUB_REPOSITORY#*/}/$slug/"
+            )
+            test -f "$site/dist/index.html"
+            test ! -e "dist/$slug"
+            mv "$site/dist" "dist/$slug"
+          done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/company/)
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
